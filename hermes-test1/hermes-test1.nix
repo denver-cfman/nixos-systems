@@ -126,15 +126,10 @@
     podman
     podman-desktop
     podman-compose
-    screen
-  ];
-
-  environment.systemPackages = with pkgs; [
-    podman-compose
-    # Creates a `docker-compose` binary in the system PATH pointing to `podman-compose`
     (pkgs.writeShellScriptBin "docker-compose" ''
       exec ${pkgs.podman-compose}/bin/podman-compose "$@"
     '')
+    screen
   ];
 
   programs.nix-ld.enable = true;
