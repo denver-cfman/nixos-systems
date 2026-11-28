@@ -114,6 +114,7 @@
     chromium
     flatpak
     nodejs_24
+    tigervnc
     vim
     wget
     htop
@@ -132,6 +133,14 @@
     pnpm
     screen
   ];
+
+  services.xserver = {
+    enable = true;
+    desktopManager.xfce.enable = true;
+  };
+
+  # Optional: set Xfce as the default session in your display manager
+  services.displayManager.defaultSession = "xfce";
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
