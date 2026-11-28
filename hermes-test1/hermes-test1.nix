@@ -122,6 +122,7 @@
     playwright
     chromium
     flatpak
+    nodejs_24
     vim
     wget
     htop
