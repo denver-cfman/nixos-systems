@@ -121,6 +121,7 @@
     net-tools
     playwright
     chromium
+    flatpak
     vim
     wget
     htop
