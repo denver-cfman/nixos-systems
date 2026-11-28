@@ -129,6 +129,7 @@
     (pkgs.writeShellScriptBin "docker-compose" ''
       exec ${pkgs.podman-compose}/bin/podman-compose "$@"
     '')
+    pnpm
     screen
   ];
 
