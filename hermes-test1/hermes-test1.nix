@@ -92,11 +92,10 @@
 
 
   virtualisation.containers.enable = true;
-    virtualisation.podman = {
-      enable = true;
-      dockerCompat = true; # Aliases `docker` -> `podman`
-      defaultNetwork.settings.dns_enabled = true; # Helps containers resolve each other by name
-    };
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true; # Aliases `docker` -> `podman`
+    defaultNetwork.settings.dns_enabled = true; # Helps containers resolve each other by name
   };
 
   services.qemuGuest.enable = true;
