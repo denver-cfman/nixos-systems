@@ -115,6 +115,7 @@
     flatpak
     nodejs_24
     tigervnc
+    links2
     vim
     wget
     htop
