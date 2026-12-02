@@ -91,7 +91,11 @@
   ];
 
 
-  virtualisation.containers.enable = true;
+  virtualisation.containers = {
+    enable = true;
+    registries.search = [ "docker.io" ];
+  };
+
   virtualisation.podman = {
     enable = true;
     dockerCompat = true; # Aliases `docker` -> `podman`
