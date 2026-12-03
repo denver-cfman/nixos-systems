@@ -52,6 +52,16 @@
       };
     in rec {
       nixosConfigurations = {
+         old-mac-mini = nixpkgs.lib.nixosSystem {
+          inherit specialArgs;
+          modules = [
+            ({ config, pkgs, ... }: { nixpkgs.overlays = overlays; })
+            disko.nixosModules.disko
+            sops-nix.nixosModules.sops
+            hermes-agent.nixosModules.default
+            ./old-mac-mini/old-mac-mini.nix
+          ];
+        };
          hermes-test1 = nixpkgs.lib.nixosSystem {
           inherit specialArgs;
           modules = [
