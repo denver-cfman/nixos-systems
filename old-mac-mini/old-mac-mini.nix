@@ -20,19 +20,19 @@
 
   boot.loader = {
     systemd-boot.enable = true;
-    efi.canTouchEfiVariables = true;
+    efi.canTouchEfiVariables = false;
   
     # Enable Legacy GRUB
     grub = {
-      enable = false;
-      #device = "/dev/sda"; # The actual disk, NOT a partition
-      #forceInstall = true;
-      #useOSProber = false; # Set to true only if dual booting
+      enable = true;
+      device = "/dev/sda"; # The actual disk, NOT a partition
+      forceInstall = true;
+      useOSProber = true; # Set to true only if dual booting
     };
   };
 
   networking = {
-    hostName = "hermes-test1";
+    hostName = "old-mac-mini";
     nftables.enable = true;
     networkmanager = {
       enable = true;
@@ -40,15 +40,15 @@
 
     firewall = {
      enable = false;
-     trustedInterfaces = [ config.services.tailscale.interfaceName ];
-     allowedTCPPorts = [ 22 9119 8787 ];
-     allowedUDPPortRanges = [ config.services.tailscale.port ];
+     #trustedInterfaces = [ config.services.tailscale.interfaceName ];
+     allowedTCPPorts = [ 22 ];
+     #allowedUDPPortRanges = [ config.services.tailscale.port ];
    };
   };
 
-  services.tailscale = {
-    enable = true;
-  };
+  #services.tailscale = {
+  #  enable = true;
+  #};
 
   systemd.services.tailscaled.serviceConfig.Environment = [ 
     "TS_DEBUG_FIREWALL_MODE=nftables" 
@@ -110,15 +110,8 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   environment.systemPackages = with pkgs; [
-    python313
-    uv
     lsof
     net-tools
-    playwright
-    chromium
-    flatpak
-    nodejs_24
-    tigervnc
     links2
     vim
     wget
@@ -135,17 +128,8 @@
     (pkgs.writeShellScriptBin "docker-compose" ''
       exec ${pkgs.podman-compose}/bin/podman-compose "$@"
     '')
-    pnpm
     screen
   ];
-
-  services.xserver = {
-    enable = true;
-    desktopManager.xfce.enable = true;
-  };
-
-  # Optional: set Xfce as the default session in your display manager
-  services.displayManager.defaultSession = "xfce";
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
@@ -158,18 +142,6 @@
       "qtwebengine-5.15.19"
   ];
 
-#  boot.binfmt.emulatedSystems = [ 
-#    "aarch64-linux"
-#    "armv6l-linux"
-#    "armv7l-linux"
-#    "i386-linux"
-#    "i486-linux"
-#    "i586-linux"
-#    "i686-linux"
-#    "wasm32-wasi"
-#    "wasm64-wasi"
-#  ];
-
   nix.gc = {
     automatic = true;
     randomizedDelaySec = "5min";
@@ -177,6 +149,6 @@
 
   services.openssh.enable = true;
 
-  system.stateVersion = "25.11";
+  system.stateVersion = "26.11";
 
 }
