@@ -1,0 +1,148 @@
+{ config, pkgs, disko, ... }:
+
+{
+
+  #isoImage.squashfsCompression = "zstd -Xcompression-level 1";
+
+  imports =
+    [
+      ./hardware-configuration.nix
+      ./msdos_disko.nix
+      #./hermes.nix
+    ];
+
+  boot.kernelParams = [
+    "console=tty1"
+    "console=ttyS0,115200n8"
+    "quiet"
+    "loglevel=3"
+  ];
+
+  # Use the GRUB 2 boot loader.
+  boot.loader.grub.enable = true;
+  # boot.loader.grub.efiSupport = true;
+  # boot.loader.grub.efiInstallAsRemovable = true;
+  # boot.loader.efi.efiSysMountPoint = "/boot/efi";
+  # Define on which hard drive you want to install Grub.
+  boot.loader.grub.device = "/dev/sda"; # or "nodev" for efi only
+
+  networking = {
+    hostName = "old-mac-mini";
+    nftables.enable = true;
+    networkmanager = {
+      enable = true;
+    };
+
+    firewall = {
+     enable = false;
+     #trustedInterfaces = [ config.services.tailscale.interfaceName ];
+     allowedTCPPorts = [ 22 ];
+     #allowedUDPPortRanges = [ config.services.tailscale.port ];
+   };
+  };
+
+  #services.tailscale = {
+  #  enable = true;
+  #};
+
+  systemd.services.tailscaled.serviceConfig.Environment = [ 
+    "TS_DEBUG_FIREWALL_MODE=nftables" 
+  ];
+
+  systemd.network.wait-online.enable = false; 
+  boot.initrd.systemd.network.wait-online.enable = false;
+
+  time.timeZone = "America/Denver";
+
+  i18n.defaultLocale = "en_US.UTF-8";
+
+  i18n.extraLocaleSettings = {
+    LC_ADDRESS = "en_US.UTF-8";
+    LC_IDENTIFICATION = "en_US.UTF-8";
+    LC_MEASUREMENT = "en_US.UTF-8";
+    LC_MONETARY = "en_US.UTF-8";
+    LC_NAME = "en_US.UTF-8";
+    LC_NUMERIC = "en_US.UTF-8";
+    LC_PAPER = "en_US.UTF-8";
+    LC_TELEPHONE = "en_US.UTF-8";
+    LC_TIME = "en_US.UTF-8";
+  };
+
+  users.users.giezac = {
+    isNormalUser = true;
+    description = "giezac";
+    extraGroups = [ "networkmanager" "wheel" ];
+    packages = with pkgs; [
+      oh-my-zsh 
+    ];
+    password = "changeme";
+    openssh.authorizedKeys.keys = [
+        "ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABAQCZawwmpdesq0ZvtXTdPekpjK3OYiPONrKO0no625FqYG8A8fZY++cxjG4my6HgmoaBrZiWvRJTa0WfTfw9Tzx9xt/FKrCB4bk9G33WP+RJNF7AEo3wkGGBLHzxp9bnhzzxdJOQCV67DRDxQNjMiR5S/bkSU+QYPDq+MLLx8mFz8lfzOSThVgDLjOj7lsRAJcrFDawsjZYHjsVBdDfCkjXGPKT7/c90k0BOvOjnOZ4vEn1w2s/Neq0rDTJYDUSmu9SzW/+WkM1rZa4GS5QGFMJVrI1Ow3X8tiUYpAp1oa0MyIpRkpuP39W+I6qaRBW4/+lyJYWsLP09hU7K2wT6OGap forGitHub"
+    ];
+  };
+
+  users.users.root.openssh.authorizedKeys.keys = [
+        "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPmNXnRi9A/6hQL0wxpyti2Qo+Sd8LZt0uLu/hSJ91tH root@R210ii"
+  ];
+
+
+  virtualisation.containers = {
+    enable = true;
+    registries.search = [ "docker.io" ];
+  };
+
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true; # Aliases `docker` -> `podman`
+    defaultNetwork.settings.dns_enabled = true; # Helps containers resolve each other by name
+  };
+
+  systemd.services."serial-getty@ttyS0".enable = true;
+
+  nixpkgs.config.allowUnfree = true;
+
+  nix.settings.experimental-features = [ "nix-command" "flakes" ];
+
+  environment.systemPackages = with pkgs; [
+    lsof
+    net-tools
+    links2
+    vim
+    wget
+    htop
+    btop
+    iftop
+    curl
+    git
+    fastfetch
+    jq
+    podman
+    podman-desktop
+    podman-compose
+    (pkgs.writeShellScriptBin "docker-compose" ''
+      exec ${pkgs.podman-compose}/bin/podman-compose "$@"
+    '')
+    screen
+  ];
+
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+    glibc
+  ];
+
+  nixpkgs.config.permittedInsecurePackages = [
+      "qtwebengine-5.15.19"
+  ];
+
+  nix.gc = {
+    automatic = true;
+    randomizedDelaySec = "5min";
+  };
+
+  services.openssh.enable = true;
+
+  system.stateVersion = "26.11";
+
+}
