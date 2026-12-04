@@ -1,6 +1,6 @@
 # old-mac-mini
 ---
-![fastfetch](docs/old-mini.png)
+![fastfetch](../docs/old-mini.png)
 ---
 ### check this flake
 ```
