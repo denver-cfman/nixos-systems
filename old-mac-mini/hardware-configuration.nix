@@ -2,17 +2,18 @@
 { config, lib, pkgs, modulesPath, ... }:
 
 {
+
   imports =
-    [ 
-      (modulesPath + "/profiles/qemu-guest.nix")
+    [
+      (modulesPath + "/installer/scan/not-detected.nix")
     ];
 
-  boot.initrd.availableKernelModules = [ "ata_piix" "uhci_hcd" "virtio_pci" "virtio_scsi" "sd_mod" "sr_mod" ];
+  boot.initrd.availableKernelModules = [ "uhci_hcd" "ehci_pci" "ata_piix" "firewire_ohci" "usbhid" "sd_mod" "sr_mod" ];
   boot.initrd.kernelModules = [ ];
   boot.kernelModules = [ ];
   boot.extraModulePackages = [ ];
 
-  boot.zfs.forceImportRoot = lib.mkDefault false; 
+  #boot.zfs.forceImportRoot = lib.mkDefault false; 
 
   #fileSystems."/" =
   #  { 
@@ -37,4 +38,6 @@
   } ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
+  hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
+
 }
