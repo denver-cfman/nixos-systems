@@ -7,7 +7,7 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./msdos_disko.nix
+      ./uefi_disko.nix
     ];
 
   boot.kernelParams = [
