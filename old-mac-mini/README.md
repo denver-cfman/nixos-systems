@@ -10,6 +10,7 @@
            ▄▄▄▄▖           ▜███▙  ▟███▛        Packages: 593 (nix-system)
           ▟███▛             ▜██▛ ▟███▛         Shell: bash 5.3.15
          ▟███▛               ▜▛ ▟███▛          Display (VGA TO HDMI): 1920x1080 in 23", 60 Hz
+         
 ▟███████████▛                  ▟██████████▙    Terminal: /dev/pts/0 10.5p1
 ▜██████████▛                  ▟███████████▛    CPU: Intel(R) Core(TM)2 T7200 (2) @ 2.00 GHz
       ▟███▛ ▟▙               ▟███▛             GPU: Intel Mobile 945GM/GMS, 943/940GML Express Integrated Graphics Controller [Integrated]
