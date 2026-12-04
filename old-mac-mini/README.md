@@ -1,4 +1,4 @@
-# old-mac-mini
+# old-mac-mini - 00:16:cb:ae:1c:78
 ---
 ![fastfetch](../docs/old-mini.png)
 ---
