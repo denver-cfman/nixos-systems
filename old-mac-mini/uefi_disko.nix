@@ -5,21 +5,28 @@
         type = "disk";
         device = "/dev/sda";
         content = {
-          type = "table";
-          format = "msdos"; # This sets the MBR partition table
-          partitions = [
-            {
-              name = "root";
-              start = "1M";
-              end = "100%";
+          type = "gpt";
+          partitions = {
+            ESP = {
+              size = "512M";
+              type = "EF00";
+              content = {
+                type = "filesystem";
+                format = "vfat";
+                mountpoint = "/boot/efi";
+                mountOptions = [ "umask=0077" ];
+              };
+            };
+            root = {
+              size = "100%";
               content = {
                 type = "filesystem";
                 format = "ext4";
                 mountpoint = "/";
                 extraArgs = [ "-L" "nixos" ];
               };
-            }
-          ];
+            };
+          };
         };
       };
     };
