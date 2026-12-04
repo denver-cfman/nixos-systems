@@ -115,6 +115,7 @@
     wget
     htop
     btop
+    s-tui
     iftop
     curl
     git
