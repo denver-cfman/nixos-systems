@@ -8,7 +8,6 @@
     [
       ./hardware-configuration.nix
       ./msdos_disko.nix
-      #./hermes.nix
     ];
 
   boot.kernelParams = [
