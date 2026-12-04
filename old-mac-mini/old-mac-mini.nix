@@ -17,11 +17,17 @@
     "loglevel=3"
   ];
 
+  boot.loader.efi = {
+    canTouchEfiVariables = false;
+    efiSysMountPoint = "/boot/efi";
+  };
+
   boot.loader.grub = {
     enable = true;
+    device = "nodev";
     efiSupport = true;
     efiInstallAsRemovable = true;
-    device = "nodev";
+    forcei686 = true;
   };
 
   networking = {
