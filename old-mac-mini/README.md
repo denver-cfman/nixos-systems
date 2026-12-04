@@ -21,13 +21,6 @@ Then from any system with nix already installed
 ```bash
 nix run github:nix-community/nixos-anywhere --extra-experimental-features "flakes nix-command" -- --flake 'github:denver-cfman/nixos-systems?ref=main#old-mac-mini' --target-host nixos@10.0.85.186
 ```
-
-### remote update nix (nixos-rebuild) on cluster head
-#### nixos-rebuild
-```
-sudo nixos-rebuild dry-activate --impure --refresh --flake github:denver-cfman/nixos-systems?ref=main#old-mac-mini --no-write-lock-file
-```
-
 ---
 
 # 1. Inspect disk layout, filesystem label, and MBR partition table
@@ -64,6 +57,12 @@ systemctl is-active sshd
 sudo nixos-rebuild switch --flake 'github:denver-cfman/nixos-systems?ref=main#old-mac-mini'
 
 ---
+
+### remote update nix (nixos-rebuild) on cluster head
+#### nixos-rebuild
+```
+sudo nixos-rebuild dry-activate --impure --refresh --flake github:denver-cfman/nixos-systems?ref=main#old-mac-mini --no-write-lock-file
+```
 
 #### deploy-rs
 ```
