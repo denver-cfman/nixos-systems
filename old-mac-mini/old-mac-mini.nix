@@ -123,7 +123,7 @@
     defaultNetwork.settings.dns_enabled = true; # Helps containers resolve each other by name
   };
 
-  systemd.services."serial-getty@ttyS0".enable = true;
+  # systemd.services."serial-getty@ttyS0".enable = true;
 
   nixpkgs.config.allowUnfree = true;
 
