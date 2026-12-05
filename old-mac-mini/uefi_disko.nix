@@ -1,3 +1,4 @@
+{ ... }:
 {
   disko.devices = {
     disk = {
@@ -5,28 +6,31 @@
         type = "disk";
         device = "/dev/sda";
         content = {
-          type = "gpt";
-          partitions = {
-            ESP = {
-              size = "512M";
-              type = "EF00";
-              content = {
-                type = "filesystem";
-                format = "vfat";
-                mountpoint = "/boot/efi";
-                mountOptions = [ "umask=0077" ];
-              };
-            };
-            root = {
-              size = "100%";
+          type = "table";
+          format = "msdos";
+          partitions = [
+            {
+              name = "root";
+              start = "1MiB";
+              end = "-2GiB";
+              bootable = true;
               content = {
                 type = "filesystem";
                 format = "ext4";
                 mountpoint = "/";
                 extraArgs = [ "-L" "nixos" ];
               };
-            };
-          };
+            }
+            {
+              name = "swap";
+              start = "-2GiB";
+              end = "100%";
+              content = {
+                type = "swap";
+                randomEncryption = false;
+              };
+            }
+          ];
         };
       };
     };
