@@ -36,16 +36,15 @@
     randomizedDelaySec = "5min";
   };
 
-  # Pure BIOS/MBR GRUB setup for /dev/sda (no EFI flags or nodev)
   boot.loader.systemd-boot.enable = false;
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.grub = {
     enable = true;
-    device = "/dev/sda";
+    device = lib.mkForce "nodev";
     efiSupport = false;
     efiInstallAsRemovable = false;
     forcei686 = false;
-    timeout = 2; # Short timeout so headless reboots proceed quickly without keyboard input
+    timeout = 1;
   };
 
   # Remove "quiet" and serial console redirection so early kernel output stays visible on tty1
