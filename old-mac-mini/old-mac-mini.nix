@@ -34,7 +34,6 @@
     networkmanager = {
       enable = true;
     };
-    dhcpcd.wait = "background";
     firewall = {
      enable = false;
      #trustedInterfaces = [ config.services.tailscale.interfaceName ];
