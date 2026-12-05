@@ -56,15 +56,13 @@
   networking = {
     hostName = "old-mac-mini";
     nftables.enable = true;
-    networkmanager = {
-      enable = true;
-    };
+    networkmanager.enable = false;
+    wireless.enable = false;
+    useDHCP = true;
     firewall = {
-     enable = false;
-     #trustedInterfaces = [ config.services.tailscale.interfaceName ];
-     allowedTCPPorts = [ 22 ];
-     #allowedUDPPortRanges = [ config.services.tailscale.port ];
-   };
+      enable = false;
+      allowedTCPPorts = [ 22 ];
+    };
   };
 
   #services.tailscale = {
