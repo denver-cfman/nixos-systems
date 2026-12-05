@@ -34,11 +34,8 @@
     networkmanager = {
       enable = true;
     };
-
-  systemd.network.wait-online.enable = false;
-  networking.dhcpcd.wait = "background";
-
-  firewall = {
+    dhcpcd.wait = "background";
+    firewall = {
      enable = false;
      #trustedInterfaces = [ config.services.tailscale.interfaceName ];
      allowedTCPPorts = [ 22 ];
