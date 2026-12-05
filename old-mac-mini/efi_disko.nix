@@ -13,7 +13,7 @@
               type = "EF02"; # Required for i386-pc GRUB on a GPT disk
             };
             root = {
-              size = "-2G";
+              size = "100%";
               content = {
                 type = "filesystem";
                 format = "ext4";
@@ -22,7 +22,7 @@
               };
             };
             swap = {
-              size = "100%";
+              size = "2G";
               content = {
                 type = "swap";
                 randomEncryption = false;
