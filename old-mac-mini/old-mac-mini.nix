@@ -17,10 +17,10 @@
   };
 
   # Cap journald disk usage so logs cannot fill the root partition over time
-  services.journald.settings.Journal = {
-    SystemMaxUse = "200M";
-    MaxRetentionSec = "1month";
-  };
+  #services.journald.settings.Journal = {
+  #  SystemMaxUse = "200M";
+  #  MaxRetentionSec = "1month";
+  #};
 
   # Automatically reboot 10 seconds after an unexpected kernel panic
   boot.kernel.sysctl = {
