@@ -10,7 +10,7 @@
           partitions = {
             boot = {
               size = "1M";
-              type = "EF02"; # Required for i386-pc GRUB on a GPT disk
+              type = "EF02"; # BIOS boot partition required for i386-pc GRUB on GPT
             };
             root = {
               size = "100%";
