@@ -12,7 +12,7 @@
 
   # Compress inactive memory in RAM to reduce disk swap wear on older hardware
   zramSwap = {
-    enable = "true";
+    enable = true;
     memoryPercent = 50;
   };
 
