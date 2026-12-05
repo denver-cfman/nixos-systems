@@ -32,10 +32,10 @@
   #    fsType = "vfat";
   #  };
 
-  swapDevices = [ {
-    device = "/var/lib/swapfile";
-    size = 4096; # 4GB of swap space
-  } ];
+  #swapDevices = [ {
+  #  device = "/var/lib/swapfile";
+  #  size = 4096; # 4GB of swap space
+  #} ];
 
   nixpkgs.hostPlatform = lib.mkDefault "x86_64-linux";
   hardware.cpu.intel.updateMicrocode = lib.mkDefault config.hardware.enableRedistributableFirmware;
