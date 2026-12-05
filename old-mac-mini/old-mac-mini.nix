@@ -10,6 +10,31 @@
       ./msdos_disko.nix
     ];
 
+  # Compress inactive memory in RAM to reduce disk swap wear on older hardware
+  zramSwap = {
+    enable = true;
+    memoryPercent = 50;
+  };
+
+  # Cap journald disk usage so logs cannot fill the root partition over time
+  services.journald.extraConfig = ''
+    SystemMaxUse=200M
+    MaxRetentionSec=1month
+  '';
+
+  # Automatically reboot 10 seconds after an unexpected kernel panic
+  boot.kernel.sysctl = {
+    "kernel.panic" = 10;
+  };
+
+  nix.settings.auto-optimise-store = true;
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+    randomizedDelaySec = "5min";
+  };
+
   # Pure BIOS/MBR GRUB setup for /dev/sda (no EFI flags or nodev)
   boot.loader.systemd-boot.enable = false;
   boot.loader.efi.canTouchEfiVariables = false;
@@ -137,11 +162,6 @@
   nixpkgs.config.permittedInsecurePackages = [
       "qtwebengine-5.15.19"
   ];
-
-  nix.gc = {
-    automatic = true;
-    randomizedDelaySec = "5min";
-  };
 
   services.openssh.enable = true;
 
