@@ -144,7 +144,6 @@
     fastfetch
     jq
     podman
-    podman-desktop
     podman-compose
     (pkgs.writeShellScriptBin "docker-compose" ''
       exec ${pkgs.podman-compose}/bin/podman-compose "$@"
@@ -159,9 +158,7 @@
     glibc
   ];
 
-  nixpkgs.config.permittedInsecurePackages = [
-      "qtwebengine-5.15.19"
-  ];
+  nixpkgs.config.permittedInsecurePackages = [ ];
 
   services.openssh.enable = true;
 
