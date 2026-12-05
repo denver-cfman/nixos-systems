@@ -7,7 +7,7 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./uefi_disko.nix
+      ./msdos_disko.nix
     ];
 
   # Pure BIOS/MBR GRUB setup for /dev/sda (no EFI flags or nodev)
