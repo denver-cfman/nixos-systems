@@ -7,7 +7,8 @@
   imports =
     [
       ./hardware-configuration.nix
-      ./msdos_disko.nix
+      #./msdos_disko.nix
+      ./ueli_disko.nix
     ];
 
   # Compress inactive memory in RAM to reduce disk swap wear on older hardware
