@@ -40,7 +40,6 @@
   boot.loader.efi.canTouchEfiVariables = false;
   boot.loader.grub = {
     enable = true;
-    device = lib.mkForce "nodev";
     efiSupport = false;
     efiInstallAsRemovable = false;
     forcei686 = false;
