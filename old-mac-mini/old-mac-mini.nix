@@ -7,7 +7,7 @@
   imports =
     [
       ./hardware-configuration.nix
-      #./msdos_disko.nix
+      #./boot-bios.nix
       ./boot-efi32.nix
     ];
 
@@ -34,16 +34,6 @@
     dates = "weekly";
     options = "--delete-older-than 30d";
     randomizedDelaySec = "5min";
-  };
-
-  boot.loader.systemd-boot.enable = false;
-  boot.loader.efi.canTouchEfiVariables = false;
-  boot.loader.grub = {
-    enable = true;
-    efiSupport = false;
-    efiInstallAsRemovable = false;
-    forcei686 = false;
-    timeout = 1;
   };
 
   # Remove "quiet" and serial console redirection so early kernel output stays visible on tty1
