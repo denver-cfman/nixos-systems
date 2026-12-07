@@ -25,6 +25,7 @@
               name = "swap";
               start = "-2GiB";
               end = "100%";
+              part-type = "primary";
               content = {
                 type = "swap";
                 randomEncryption = false;
@@ -34,5 +35,16 @@
         };
       };
     };
+  };
+
+  boot.loader.systemd-boot.enable = false;
+  boot.loader.efi.canTouchEfiVariables = false;
+  boot.loader.grub = {
+    enable = true;
+    device = "/dev/sda";
+    efiSupport = false;
+    efiInstallAsRemovable = false;
+    forcei686 = false;
+    timeout = 1;
   };
 }
