@@ -8,7 +8,7 @@
     [
       ./hardware-configuration.nix
       #./msdos_disko.nix
-      ./efi_disko.nix
+      ./boot-efi32.nix
     ];
 
   # Compress inactive memory in RAM to reduce disk swap wear on older hardware
