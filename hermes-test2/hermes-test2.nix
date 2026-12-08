@@ -33,11 +33,22 @@
 
   networking = {
     hostName = "hermes-test2";
+    nftables.enable = true;
     networkmanager = {
       enable = true;
     };
+
+    firewall = {
+     enable = false;
+     trustedInterfaces = [ ];
+     allowedTCPPorts = [ 22 9119 8787 ];
+     allowedUDPPortRanges = [ ];
+   };
   };
-  
+
+  systemd.network.wait-online.enable = false; 
+  boot.initrd.systemd.network.wait-online.enable = false;
+
   time.timeZone = "America/Denver";
 
   i18n.defaultLocale = "en_US.UTF-8";
@@ -72,21 +83,16 @@
   ];
 
 
-  virtualisation = {
-    docker = {
-      enable = true;
-      autoPrune.enable = true;
-    };
-    #virtualbox = {
-    #  host = {
-    #    enable = true;
-    #    enableExtensionPack = true;
-    #    addNetworkInterface = true;
-    #    enableWebService = true;
-    #    #package = "";
-    #  };
-    #};
-};
+  virtualisation.containers = {
+    enable = true;
+    registries.search = [ "docker.io" ];
+  };
+
+  virtualisation.podman = {
+    enable = true;
+    dockerCompat = true; # Aliases `docker` -> `podman`
+    defaultNetwork.settings.dns_enabled = true; # Helps containers resolve each other by name
+  };
 
   services.qemuGuest.enable = true;
   systemd.services."serial-getty@ttyS0".enable = true;
@@ -111,21 +117,24 @@
     screen
   ];
 
+  services.xserver = {
+    enable = true;
+    desktopManager.xfce.enable = true;
+  };
+
+  # Optional: set Xfce as the default session in your display manager
+  services.displayManager.defaultSession = "xfce";
+
+  programs.nix-ld.enable = true;
+  programs.nix-ld.libraries = with pkgs; [
+    stdenv.cc.cc.lib
+    zlib
+    glibc
+  ];
+
   nixpkgs.config.permittedInsecurePackages = [
       "qtwebengine-5.15.19"
   ];
-
-#  boot.binfmt.emulatedSystems = [ 
-#    "aarch64-linux"
-#    "armv6l-linux"
-#    "armv7l-linux"
-#    "i386-linux"
-#    "i486-linux"
-#    "i586-linux"
-#    "i686-linux"
-#    "wasm32-wasi"
-#    "wasm64-wasi"
-#  ];
 
   nix.gc = {
     automatic = true;

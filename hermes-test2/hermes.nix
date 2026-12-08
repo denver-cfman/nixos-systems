@@ -12,4 +12,40 @@
     environmentFiles = [ ];
     addToSystemPackages = true;
   };
+
+  services.tailscale = {
+    enable = true;
+  };
+
+  systemd.services.tailscaled.serviceConfig.Environment = [ 
+    "TS_DEBUG_FIREWALL_MODE=nftables" 
+  ];
+
+  networking = {
+    nftables.enable = true;
+    firewall = {
+     trustedInterfaces = [ config.services.tailscale.interfaceName ];
+     allowedUDPPortRanges = [ config.services.tailscale.port ];
+    };
+  };
+
+
+  environment.systemPackages = with pkgs; [
+    python313
+    uv
+    lsof
+    net-tools
+    playwright
+    chromium
+    flatpak
+    nodejs_24
+    tigervnc
+    links2
+    (pkgs.writeShellScriptBin "docker-compose" ''
+      exec ${pkgs.podman-compose}/bin/podman-compose "$@"
+    '')
+    pnpm
+  ];
+
+
 }
