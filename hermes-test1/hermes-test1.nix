@@ -40,19 +40,11 @@
 
     firewall = {
      enable = false;
-     trustedInterfaces = [ config.services.tailscale.interfaceName ];
+     trustedInterfaces = [ ];
      allowedTCPPorts = [ 22 9119 8787 ];
-     allowedUDPPortRanges = [ config.services.tailscale.port ];
+     allowedUDPPortRanges = [ ];
    };
   };
-
-  services.tailscale = {
-    enable = true;
-  };
-
-  systemd.services.tailscaled.serviceConfig.Environment = [ 
-    "TS_DEBUG_FIREWALL_MODE=nftables" 
-  ];
 
   systemd.network.wait-online.enable = false; 
   boot.initrd.systemd.network.wait-online.enable = false;
@@ -110,16 +102,6 @@
   nix.settings.experimental-features = [ "nix-command" "flakes" ];
 
   environment.systemPackages = with pkgs; [
-    python313
-    uv
-    lsof
-    net-tools
-    playwright
-    chromium
-    flatpak
-    nodejs_24
-    tigervnc
-    links2
     vim
     wget
     htop
@@ -132,10 +114,6 @@
     podman
     podman-desktop
     podman-compose
-    (pkgs.writeShellScriptBin "docker-compose" ''
-      exec ${pkgs.podman-compose}/bin/podman-compose "$@"
-    '')
-    pnpm
     screen
   ];
 
@@ -157,18 +135,6 @@
   nixpkgs.config.permittedInsecurePackages = [
       "qtwebengine-5.15.19"
   ];
-
-#  boot.binfmt.emulatedSystems = [ 
-#    "aarch64-linux"
-#    "armv6l-linux"
-#    "armv7l-linux"
-#    "i386-linux"
-#    "i486-linux"
-#    "i586-linux"
-#    "i686-linux"
-#    "wasm32-wasi"
-#    "wasm64-wasi"
-#  ];
 
   nix.gc = {
     automatic = true;
