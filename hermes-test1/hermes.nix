@@ -2,6 +2,7 @@
 {
   services.hermes-agent = {
     enable = true;
+    container.enable = true;
     settings = {
       model = { 
         default = "gemma4";
