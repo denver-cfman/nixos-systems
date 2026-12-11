@@ -9,6 +9,13 @@
         base_url = "http://10.0.60.5:11434/v1";
       };  
     };
+    webapp = {
+      enabled = true;
+      host = "0.0.0.0";
+      port = 9120;
+      # Optional: replace with your machine's LAN IP or hostname
+      #public_url = "http://192.168.1.50:9120";
+    };
     environmentFiles = [ ];
     addToSystemPackages = true;
   };
