@@ -41,7 +41,7 @@
     firewall = {
      enable = false;
      trustedInterfaces = [ ];
-     allowedTCPPorts = [ 22 9119 8787 ];
+     allowedTCPPorts = [ 22 9120 9119 8787 ];
      allowedUDPPortRanges = [ ];
    };
   };
