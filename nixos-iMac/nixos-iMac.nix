@@ -150,6 +150,7 @@
 
   environment.systemPackages = with pkgs; [
     #virtualbox
+    dmidecode
     vim
     wget
     htop
