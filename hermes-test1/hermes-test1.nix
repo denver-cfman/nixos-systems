@@ -96,31 +96,42 @@
 
 
   systemd.tmpfiles.rules = [
-    "d /var/lib/honcho 0750 root root - -"
+    "d /etc/honcho 0755 root root - -"
+    "d /var/lib/honcho-compose 0750 root root - -"
   ];
 
-  virtualisation.oci-containers = {
-    backend = "podman"; # or "docker" if you prefer Docker daemon
-    containers.honcho = {
-      image = "ghcr.io/plastic-labs/honcho:latest";
-      autoStart = true;
-      ports = [
-        "0.0.0.0:8000:8000"
-      ];
-      environment = {
-        HOST = "0.0.0.0";
-        PORT = "8000";
-      };
-      # Put DATABASE_URL, REDIS_URL, LLM keys, and auth settings here (outside /nix/store)
-      environmentFiles = [
-        "/run/secrets/honcho.env"
-      ];
-      volumes = [
-        "/var/lib/honcho:/app/data"
-      ];
-      extraOptions = [
-        "--pull=newer"
-      ];
+  environment.etc."honcho/docker-compose.override.yml".text = ''
+    services:
+      api:
+        ports:
+          - "0.0.0.0:8000:8000"
+      mcp:
+        ports:
+          - "127.0.0.1:3000:3000"
+      database:
+        ports:
+          - "127.0.0.1:5432:5432"
+      redis:
+        ports:
+          - "127.0.0.1:6379:6379"
+  '';
+
+  systemd.services.honcho-compose = {
+    description = "Honcho Podman Compose stack";
+    after = [ "podman.service" "network-online.target" ];
+    wants = [ "podman.service" "network-online.target" ];
+    wantedBy = [ "multi-user.target" ];
+
+    path = with pkgs; [ podman podman-compose ];
+
+    serviceConfig = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      WorkingDirectory = "/etc/honcho";
+      EnvironmentFile = "/run/secrets/honcho-compose.env";
+      ExecStart = "${pkgs.podman-compose}/bin/podman-compose -f /etc/honcho/docker-compose.yml -f /etc/honcho/docker-compose.override.yml up -d --remove-orphans";
+      ExecStop = "${pkgs.podman-compose}/bin/podman-compose -f /etc/honcho/docker-compose.yml -f /etc/honcho/docker-compose.override.yml down";
+      TimeoutStartSec = "10m";
     };
   };
 
