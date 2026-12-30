@@ -128,7 +128,7 @@
       Type = "oneshot";
       RemainAfterExit = true;
       WorkingDirectory = "/etc/honcho";
-      EnvironmentFile = "/run/secrets/honcho-compose.env";
+      EnvironmentFile = "-/run/secrets/honcho-compose.env";
       ExecStart = "${pkgs.podman-compose}/bin/podman-compose -f /etc/honcho/docker-compose.yml -f /etc/honcho/docker-compose.override.yml up -d --remove-orphans";
       ExecStop = "${pkgs.podman-compose}/bin/podman-compose -f /etc/honcho/docker-compose.yml -f /etc/honcho/docker-compose.override.yml down";
       TimeoutStartSec = "10m";
