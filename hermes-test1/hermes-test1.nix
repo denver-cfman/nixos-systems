@@ -94,6 +94,37 @@
     defaultNetwork.settings.dns_enabled = true; # Helps containers resolve each other by name
   };
 
+
+  systemd.tmpfiles.rules = [
+    "d /var/lib/honcho 0750 root root - -"
+  ];
+
+  virtualisation.oci-containers = {
+    backend = "podman"; # or "docker" if you prefer Docker daemon
+    containers.honcho = {
+      image = "ghcr.io/plastic-labs/honcho:latest";
+      autoStart = true;
+      ports = [
+        "0.0.0.0:8000:8000"
+      ];
+      environment = {
+        HOST = "0.0.0.0";
+        PORT = "8000";
+      };
+      # Put DATABASE_URL, REDIS_URL, LLM keys, and auth settings here (outside /nix/store)
+      environmentFiles = [
+        "/run/secrets/honcho.env"
+      ];
+      volumes = [
+        "/var/lib/honcho:/app/data"
+      ];
+      extraOptions = [
+        "--pull=newer"
+      ];
+    };
+  };
+
+
   services.qemuGuest.enable = true;
   systemd.services."serial-getty@ttyS0".enable = true;
 
